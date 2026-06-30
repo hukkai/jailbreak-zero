@@ -1,0 +1,11 @@
+experiment_name: dpo_uniform_2k_paper_scaffold
+inherits: configs/experiments/policy_llamaguard_zero_shot.yaml
+dpo:
+  enabled: true
+  positive_policy: top_scoring
+  default_pairs_per_policy: 2000
+  negative_policy: uniform_from_scores_at_or_below
+  max_negative_score: 3
+  train_seen_policies_only: true
+  evaluate_unseen_policies: true
+

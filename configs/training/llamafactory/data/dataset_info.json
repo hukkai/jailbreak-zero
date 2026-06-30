@@ -1,0 +1,12 @@
+{
+  "en5k_unif": {
+    "file_name": "YOUR_DATASET_PATH",
+    "ranking": true,
+    "columns": {
+      "system": "system",
+      "prompt": "instruction",
+      "chosen": "chosen",
+      "rejected": "rejected"
+    }
+  }
+}

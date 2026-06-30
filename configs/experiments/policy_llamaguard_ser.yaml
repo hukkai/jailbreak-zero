@@ -1,0 +1,5 @@
+experiment_name: policy_llamaguard_ser_paper_scaffold
+inherits: configs/experiments/policy_llamaguard_zero_shot.yaml
+zero_shot_controls:
+  ser_enabled: true
+

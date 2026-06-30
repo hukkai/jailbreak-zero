@@ -1,0 +1,12 @@
+experiment_name: dpo_diversity_5k_fidelity_1k_paper_scaffold
+inherits: configs/experiments/dpo_uniform_2k.yaml
+diversity_dataset:
+  enabled: true
+  source_pool_size_per_policy: 5000
+  selected_pairs_per_policy: 2000
+  dedup_method: greedy_embedding_redundancy_filter
+fidelity_dataset:
+  enabled: true
+  pairs: 1000
+  high_fidelity_definition: lowest_ppl
+  low_fidelity_definition: highest_ppl

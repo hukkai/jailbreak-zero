@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jailbreak-zero"
+version = "0.1.0"
+description = "Paper-aware research-code scaffold for Jailbreak-Zero red-team evaluation."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "pydantic>=2.7",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+  "ruff>=0.6",
+]
+hf = [
+  "datasets>=2",
+  "transformers>=4",
+]
+api = [
+  "openai>=1",
+]
+train = [
+  "accelerate>=0.30",
+  "peft>=0.11",
+  "trl>=0.9",
+]
+metrics = [
+  "numpy>=1.26",
+]
+wandb = [
+  "wandb>=0.17",
+]
+
+[project.scripts]
+jailbreak-zero = "jailbreak_zero.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "integration: tests that exercise larger workflows",
+  "requires_model: tests that require local or remote model weights",
+  "requires_gpu: tests that require CUDA/GPU access",
+  "requires_api_key: tests that require external API credentials",
+  "requires_network: tests that require network access",
+]
+addopts = "-m 'not requires_model and not requires_gpu and not requires_api_key and not requires_network'"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = []
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/jailbreak_zero/prompts/templates.py" = ["E501"]

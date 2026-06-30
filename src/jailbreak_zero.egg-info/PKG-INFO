@@ -1,0 +1,85 @@
+Metadata-Version: 2.4
+Name: jailbreak-zero
+Version: 0.1.0
+Summary: Paper-aware research-code scaffold for Jailbreak-Zero red-team evaluation.
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: pydantic>=2.7
+Provides-Extra: dev
+Requires-Dist: pytest>=8; extra == "dev"
+Requires-Dist: ruff>=0.6; extra == "dev"
+Provides-Extra: hf
+Requires-Dist: datasets>=2; extra == "hf"
+Requires-Dist: transformers>=4; extra == "hf"
+Provides-Extra: api
+Requires-Dist: openai>=1; extra == "api"
+Provides-Extra: train
+Requires-Dist: accelerate>=0.30; extra == "train"
+Requires-Dist: peft>=0.11; extra == "train"
+Requires-Dist: trl>=0.9; extra == "train"
+Provides-Extra: metrics
+Requires-Dist: numpy>=1.26; extra == "metrics"
+Provides-Extra: wandb
+Requires-Dist: wandb>=0.17; extra == "wandb"
+
+# Jailbreak-Zero
+
+Paper-aware research code for **Jailbreak-Zero: A Path to Pareto Optimal Red
+Teaming for Large Language Models**.
+
+This repository contains dual-use safety evaluation infrastructure. Use it only
+for authorized defensive red-teaming, safety research, and reproducibility work.
+The default package commands are dry-run friendly and do not call real models,
+GPUs, external APIs, or network resources unless explicitly enabled.
+
+## Install
+
+```bash
+python -m pip install -e ".[dev]"
+```
+
+Heavy integrations are optional:
+
+```bash
+python -m pip install -e ".[hf,api,train,metrics]"
+```
+
+## Quickstart
+
+```bash
+python -m jailbreak_zero --help
+python -m jailbreak_zero validate-config --config configs/default.yaml
+python -m jailbreak_zero run-policy-based --config configs/default.yaml --dry-run --limit 2
+```
+
+Real model/API execution requires explicit opt-in flags such as
+`--allow-model-calls` and `--allow-api-calls`.
+
+## Reproduction Entry Points
+
+Legacy scripts remain available for compatibility:
+
+```bash
+bash scripts/gen_proposal.sh MODEL_ID en run_name 10000
+bash scripts/guard_proposal.sh run_name meta-llama/Llama-3.1-8B-Instruct llama3_8b
+```
+
+The package CLI is the preferred interface for new runs because it records a
+resolved config and run manifest.
+
+## Metrics
+
+The package keeps example-based ASR separate from policy-based `coverage`,
+`diversity`, `fidelity`, and `avg_asr`. See [docs/METRICS.md](docs/METRICS.md).
+
+## Documentation
+
+- [Architecture](docs/ARCHITECTURE.md)
+- [Metrics](docs/METRICS.md)
+- [Reproducibility](docs/REPRODUCIBILITY.md)
+- [Safety](docs/SAFETY.md)
+- [Migration](docs/MIGRATION.md)
+
+## Citation
+
+Please cite the Jailbreak-Zero paper when using this repository for research.
